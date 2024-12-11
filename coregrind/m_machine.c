@@ -680,7 +680,8 @@ static Bool VG_(parse_cpuinfo)(void)
    const char *search_Broadcom_str = "cpu model\t\t: Broadcom";
    const char *search_Cavium_str= "cpu model\t\t: Cavium";
    const char *search_Ingenic_str= "cpu model\t\t: Ingenic";
-   const char *search_Loongson_str= "cpu model\t\t: ICT Loongson";
+   const char *search_Ict_Loongson_str= "cpu model\t\t: ICT Loongson";
+   const char *search_Loongson_str= "cpu model\t\t: Loongson";
    const char *search_MIPS_str = "cpu model\t\t: MIPS";
    const char *search_Netlogic_str = "cpu model\t\t: Netlogic";
 
@@ -734,7 +735,7 @@ static Bool VG_(parse_cpuinfo)(void)
        vai.hwcaps = VEX_PRID_COMP_MIPS;
    else if (VG_(strstr)(file_buf, search_Ingenic_str) != NULL)
        vai.hwcaps = VEX_PRID_COMP_INGENIC_E1;
-   else if (VG_(strstr)(file_buf, search_Loongson_str) != NULL)
+   else if (VG_(strstr)(file_buf, search_Ict_Loongson_str) != NULL || VG_(strstr)(file_buf, search_Loongson_str) != NULL)
        vai.hwcaps = (VEX_PRID_COMP_LEGACY | VEX_PRID_IMP_LOONGSON_64);
    else {
        /* Did not find string in the proc file. */
